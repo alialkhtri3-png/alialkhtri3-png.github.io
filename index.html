@@ -57,7 +57,47 @@
     .cmd-box code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.76rem; color: #cbd5e1; overflow-x: auto; white-space: nowrap; }
     .copy-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; }
     footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-  </style>
+  /* PORTFOLIO-RTL-FIX-V1 */
+.cmd-box code,
+.ref-value,
+.mono-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.cmd-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.cmd-box code {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.cmd-box button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: baseline;
+}
+.meta-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+</style>
 </head>
 <body>
   <div class="container">
@@ -84,7 +124,7 @@
     <main class="grid" id="cardsGrid"></main>
 
     <footer>
-      <div>المرجع: <code>workspace-consolidated/INVENTORY.md</code> • <code>SHA256SUMS_20261226_201214.txt</code></div>
+      <div>المرجع: <code dir="ltr">workspace-consolidated/INVENTORY.md</code> • <code dir="ltr">SHA256SUMS_20261226_201214.txt</code></div>
       <div>تحديث: 26 ديسمبر 2026</div>
     </footer>
   </div>
@@ -92,7 +132,7 @@
   <script>
     const projects = [
       { name: "01-wallet-audit", cat: "core", status: "جاهز للمراجعة", desc: "حزمة تدقيق المحافظ والصلاحيات والأرصدة وتقارير CSV متعددة الشبكات.", ref: "products/01-wallet-audit", state: "30 files", tags: ["Audit", "CSV", "Termux"], cmd: "ls -la ~/workspace-consolidated/products/01-wallet-audit" },
-      { name: "03-onchain-core", cat: "core", status: "معتمد (ba3f37c2)", desc: "النواة البرمجية وتوقيع معاملات الإيثيريوم (RLP وsecp256k1) مع libwallet_capi.so وverify_capi.py.", ref: "main @ ba3f37c2", state: "33,678 files", tags: ["C++", "C ABI", "secp256k1"], cmd: "python3 verify_capi.py && sha256sum -c CAPI_CHECKLIST.sha256" },
+      { name: "03-onchain-core", cat: "core", status: "معتمد (ba3f37c2)", desc: "النواة البرمجية وتوقيع معاملات الإيثيريوم (RLP وsecp256k1) مع libwallet_capi.so وverify_capi.py.", ref: "main @ ba3f37c2", state: "33,678 ملفاً (نواة/مفحوص)", tags: ["C++", "C ABI", "secp256k1"], cmd: "python3 verify_capi.py && sha256sum -c CAPI_CHECKLIST.sha256" },
       { name: "miniapp-farcaster", cat: "apps", status: "نشط (a41aef6)", desc: "تطبيق Farcaster المصغر المرافق لـ base-journal مع عقد BaseJournal.sol وتوجيه Nginx/Cloudflare.", ref: "main @ a41aef6", state: "clean repo", tags: ["Farcaster", "Base", "Solidity"], cmd: "git -C ~/base-journal/miniapp-farcaster status -sb" },
       { name: "my-safe-app", cat: "apps", status: "نشط (5708146)", desc: "تطبيق React وVite وExpress لإدارة العمليات والهوية عبر Safe Apps SDK مع Cypress E2E.", ref: "main @ 5708146", state: "clean repo", tags: ["React", "Safe SDK", "Cypress"], cmd: "git -C ~/my-safe-app status -sb" },
       { name: "evm-atlas", cat: "research", status: "بحث (dd0e8b4)", desc: "استكشاف وتحليل عقود EVM وأنماط EIP-712 وPermit2 ضمن فرع بحثي مستقل.", ref: "feat/eip712-permit2-intent-research", state: "dd0e8b4", tags: ["EVM", "EIP-712", "Permit2"], cmd: "git -C ~/evm-atlas status -sb" }
@@ -109,7 +149,7 @@
           <p class="desc">${p.desc}</p>
           <div class="meta"><div><strong>المرجع:</strong> ${p.ref}</div><div><strong>الحالة:</strong> ${p.state}</div></div>
           <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-          <div class="cmd-box"><code>${p.cmd}</code><button class="copy-btn" data-cmd="${p.cmd.replace(/"/g, "&quot;")}">نسخ</button></div>
+          <div class="cmd-box"><code dir="ltr">${p.cmd}</code><button class="copy-btn" data-cmd="${p.cmd.replace(/"/g, "&quot;")}">نسخ</button></div>
         </article>
       `).join("");
     }
