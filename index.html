@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>علي الختري — معرض المنتجات والمشاريع</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --border: #27344d;
+      --text: #e6edf7;
+      --muted: #9fb0c8;
+      --accent: #38bdf8;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 36px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 20px; padding-bottom: 22px; border-bottom: 1px solid var(--border);
+    }
+    .eyebrow { font-size: 0.85rem; color: var(--accent); margin-bottom: 6px; }
+    h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .subtitle { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; min-width: 108px; }
+    .stat strong { display: block; font-size: 1.15rem; }
+    .stat span { font-size: 0.8rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+    .filter-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 7px 15px; font-size: 0.88rem; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card h2 { margin: 0; font-size: 1.1rem; direction: ltr; text-align: left; }
+    .badge { font-size: 0.76rem; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(56,189,248,.35); color: #7dd3fc; background: rgba(56,189,248,.12); white-space: nowrap; }
+    .desc { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--surface-2); border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; direction: ltr; }
+    .cmd-box { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #0a0e16; border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; direction: ltr; }
+    .cmd-box code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.76rem; color: #cbd5e1; overflow-x: auto; white-space: nowrap; }
+    .copy-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">ALIALKHTRI3-PNG • PORTFOLIO &amp; VERIFIED BUILDS</div>
+        <h1>المنتجات والمشاريع الرئيسية</h1>
+        <p class="subtitle">عرض موحّد لمشاريع الويب 3، توقيع المعاملات، إدارة المحافظ، وتطبيقات Base/Farcaster المرتبطة بـ workspace-consolidated.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>5</strong><span>منتجات رئيسية</span></div>
+        <div class="stat"><strong>33,897</strong><span>ملفاً في المانيفست</span></div>
+        <div class="stat"><strong>OK</strong><span>حالة SHA-256</span></div>
+      </div>
+    </header>
+
+    <div class="controls" role="group" aria-label="تصفية المشاريع">
+      <button class="filter-btn active" data-filter="all">الكل (5)</button>
+      <button class="filter-btn" data-filter="core">النواة والتدقيق</button>
+      <button class="filter-btn" data-filter="apps">تطبيقات وMini-Apps</button>
+      <button class="filter-btn" data-filter="research">أدوات وبحث EVM</button>
+    </div>
+
+    <main class="grid" id="cardsGrid"></main>
+
+    <footer>
+      <div>المرجع: <code>workspace-consolidated/INVENTORY.md</code> • <code>SHA256SUMS_20261226_201214.txt</code></div>
+      <div>تحديث: 26 ديسمبر 2026</div>
+    </footer>
+  </div>
+
+  <script>
+    const projects = [
+      { name: "01-wallet-audit", cat: "core", status: "جاهز للمراجعة", desc: "حزمة تدقيق المحافظ والصلاحيات والأرصدة وتقارير CSV متعددة الشبكات.", ref: "products/01-wallet-audit", state: "30 files", tags: ["Audit", "CSV", "Termux"], cmd: "ls -la ~/workspace-consolidated/products/01-wallet-audit" },
+      { name: "03-onchain-core", cat: "core", status: "معتمد (ba3f37c2)", desc: "النواة البرمجية وتوقيع معاملات الإيثيريوم (RLP وsecp256k1) مع libwallet_capi.so وverify_capi.py.", ref: "main @ ba3f37c2", state: "33,678 files", tags: ["C++", "C ABI", "secp256k1"], cmd: "python3 verify_capi.py && sha256sum -c CAPI_CHECKLIST.sha256" },
+      { name: "miniapp-farcaster", cat: "apps", status: "نشط (a41aef6)", desc: "تطبيق Farcaster المصغر المرافق لـ base-journal مع عقد BaseJournal.sol وتوجيه Nginx/Cloudflare.", ref: "main @ a41aef6", state: "clean repo", tags: ["Farcaster", "Base", "Solidity"], cmd: "git -C ~/base-journal/miniapp-farcaster status -sb" },
+      { name: "my-safe-app", cat: "apps", status: "نشط (5708146)", desc: "تطبيق React وVite وExpress لإدارة العمليات والهوية عبر Safe Apps SDK مع Cypress E2E.", ref: "main @ 5708146", state: "clean repo", tags: ["React", "Safe SDK", "Cypress"], cmd: "git -C ~/my-safe-app status -sb" },
+      { name: "evm-atlas", cat: "research", status: "بحث (dd0e8b4)", desc: "استكشاف وتحليل عقود EVM وأنماط EIP-712 وPermit2 ضمن فرع بحثي مستقل.", ref: "feat/eip712-permit2-intent-research", state: "dd0e8b4", tags: ["EVM", "EIP-712", "Permit2"], cmd: "git -C ~/evm-atlas status -sb" }
+    ];
+
+    const grid = document.getElementById("cardsGrid");
+    const btns = document.querySelectorAll(".filter-btn");
+
+    function render(filter = "all") {
+      const list = filter === "all" ? projects : projects.filter(p => p.cat === filter);
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="card-top"><h2>${p.name}</h2><span class="badge">${p.status}</span></div>
+          <p class="desc">${p.desc}</p>
+          <div class="meta"><div><strong>المرجع:</strong> ${p.ref}</div><div><strong>الحالة:</strong> ${p.state}</div></div>
+          <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="cmd-box"><code>${p.cmd}</code><button class="copy-btn" data-cmd="${p.cmd.replace(/"/g, "&quot;")}">نسخ</button></div>
+        </article>
+      `).join("");
+    }
+
+    btns.forEach(b => b.addEventListener("click", () => {
+      btns.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      render(b.dataset.filter);
+    }));
+
+    grid.addEventListener("click", async e => {
+      const btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+      try { await navigator.clipboard.writeText(btn.dataset.cmd); btn.textContent = "تم"; setTimeout(() => btn.textContent = "نسخ", 1200); } catch {}
+    });
+
+    render();
+  </script>
+</body>
+</html>
