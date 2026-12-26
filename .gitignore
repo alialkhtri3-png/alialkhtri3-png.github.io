@@ -1,6 +1,8 @@
 *
-!index.html
 !.gitignore
+!index.html
 !README.md
 !CNAME
 !.nojekyll
+!.well-known/
+!.well-known/did.json
